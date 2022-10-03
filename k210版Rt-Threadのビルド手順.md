@@ -9,19 +9,11 @@ k210用bspとしてSipeed社MaiX-BitとMaiX-M1Dockを実装しました
 ・kpuによる物体認識アプリ（kpu3）
 
 ■rt-thread git ソース入手先
-※PATH　http://157.7.129.177:11080/taga/rt-thread
-　これはK210以外のBSPも全部含まれてる、K210のBSPは少し古くメンテは途中でやめています。
-　K210系は以下のソースに別途、メンテしてますのでそっちを参照ください
-
-※K210の瑞起公式GITHUB社内サイトは以下です
-※PATH　http://157.7.129.177:11080/taga/k210-rt-thread
-※PATH　http://157.7.129.177:11080/taga/k210-rt-thread/wikis/home
+※PATH　https://github.com/ytg1123/k210_rt-thread.git
 
 $ cd $HOME
-$ git clone git@gitlab.vividnode.com:taga/k210-rt-thread.git
-又は
-$ git clone git@157.7.129.177:taga/k210-rt-thread.git
-$ cd k210-rt-thread
+$ git clone https://github.com/ytg1123/k210_rt-thread.git
+$ cd k210_rt-thread
 
 ■Kendryte-gccのdownloadと設定（Kendryte-gcc公開サイト版）
 $ cd $HOME
@@ -38,7 +30,7 @@ $ rm kendryte-toolchain-ubuntu-amd64-8.2.0-20190213.tar.gz
 ■参考：gnu gccコンパイラ（Kendryte-gccを使う場合は無視してください）
 ※以下にtar形式で圧縮済みのtarballを格納しているのでいずれかを使用してほしい
 $ cd $HOME
-$ cd k210-rt-thread
+$ cd k210_rt-thread
 Download：gnu-mcu-eclipse-riscv-none-gcc-8.2.0-2.2-20190521-0004-centos64.tgz
 https://github.com/ilg-archived/riscv-none-gcc/releases/download/v8.2.0-2.2-20190521/gnu-mcu-eclipse-riscv-none-gcc-8.2.0-2.2-20190521-0004-centos64.tgz
 
@@ -50,7 +42,7 @@ $ cd /opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/
 ■rtthread/k210_maixのビルド手順
 ※MAiX BIT向けです
 $ cd $HOME
-$ cd k210-rt-thread/bsp/k210_maix_bit.kpu3
+$ cd k210_rt-thread/bsp/k210_maix_bit.kpu3.nofft
 
 ※MAiX M1DOCK向けです
 $ cd $HOME
@@ -67,35 +59,10 @@ $ cd k210-rt-thread/bsp/k210_maix_dock.kpu3
 [ -e rtthread.map ] && rm rtthread.map
 [ -e build ] && rm -rf build/*
 
-#toolchain="kendryte"
-#toolchain="k210"
 toolchain="gnu8.2.0-2.2-20190521"
-#toolchain="gnu8.2.0-2.2-20210118"
 
-#EXEC_PATH   = r'/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin'
-#EXEC_PATH   = r'/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20210118-0222/bin'
-
-
-if [ $toolchain = "kendryte" ]; then
-	export LD_LIBRARY_PATH=/opt/kendryte-toolchain/bin:$LD_LIBRARY_PATH
-	export RTT_EXEC_PATH=/opt/kendryte-toolchain/bin
-elif [ $toolchain = "k210" ]; then
-	export LD_LIBRARY_PATH=/opt/k210/8.3.0-1.1/bin:$LD_LIBRARY_PATH
-	export RTT_EXEC_PATH=/opt/k210/8.3.0-1.1/bin
-elif [ $toolchain = "gnu8.2.0-2.2-20190521" ]; then
-	export LD_LIBRARY_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin:$LD_LIBRARY_PATH
-	export RTT_EXEC_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin
-elif [ $toolchain = "gnu8.2.0-2.2-20210118" ]; then
-	export LD_LIBRARY_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20210118-0222/bin:$LD_LIBRARY_PATH
-	export RTT_EXEC_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20210118-0222/bin
-fi
-
-#export LD_LIBRARY_PATH=/opt/kendryte-toolchain/bin:$LD_LIBRARY_PATH
-#export RTT_EXEC_PATH=/opt/kendryte-toolchain/bin
-#export LD_LIBRARY_PATH=/opt/k210/8.3.0-1.1/bin:$LD_LIBRARY_PATH
-#export RTT_EXEC_PATH=/opt/k210/8.3.0-1.1/bin
-#export RTT_EXEC_PATH=/home/taga/rt-thread/gcc-arm-none-eabi-6-2017-q2-update/bin
-#export RTT_EXEC_PATH=/home/taga/rt-thread/gcc-arm-none-eabi-7-2018-q2-update/bin
+export LD_LIBRARY_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin:$LD_LIBRARY_PATH
+export RTT_EXEC_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin
 
 cp defconfig .config
 scons --menuconfig
@@ -121,35 +88,10 @@ defconfig_ov2640
 [ -e rtthread.map ] && rm rtthread.map
 [ -e build ] && rm -rf build/*
 
-#toolchain="kendryte"
-#toolchain="k210"
 toolchain="gnu8.2.0-2.2-20190521"
-#toolchain="gnu8.2.0-2.2-20210118"
+export LD_LIBRARY_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin:$LD_LIBRARY_PATH
+export RTT_EXEC_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin
 
-#EXEC_PATH   = r'/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin'
-#EXEC_PATH   = r'/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20210118-0222/bin'
-
-
-if [ $toolchain = "kendryte" ]; then
-        export LD_LIBRARY_PATH=/opt/kendryte-toolchain/bin:$LD_LIBRARY_PATH
-        export RTT_EXEC_PATH=/opt/kendryte-toolchain/bin
-elif [ $toolchain = "k210" ]; then
-        export LD_LIBRARY_PATH=/opt/k210/8.3.0-1.1/bin:$LD_LIBRARY_PATH
-        export RTT_EXEC_PATH=/opt/k210/8.3.0-1.1/bin
-elif [ $toolchain = "gnu8.2.0-2.2-20190521" ]; then
-        export LD_LIBRARY_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin:$LD_LIBRARY_PATH
-        export RTT_EXEC_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20190521-0004/bin
-elif [ $toolchain = "gnu8.2.0-2.2-20210118" ]; then
-        export LD_LIBRARY_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20210118-0222/bin:$LD_LIBRARY_PATH
-        export RTT_EXEC_PATH=/opt/gnu-mcu-eclipse/riscv-none-gcc/8.2.0-2.2-20210118-0222/bin
-fi
-
-#export LD_LIBRARY_PATH=/opt/kendryte-toolchain/bin:$LD_LIBRARY_PATH
-#export RTT_EXEC_PATH=/opt/kendryte-toolchain/bin
-#export LD_LIBRARY_PATH=/opt/k210/8.3.0-1.1/bin:$LD_LIBRARY_PATH
-#export RTT_EXEC_PATH=/opt/k210/8.3.0-1.1/bin
-#export RTT_EXEC_PATH=/home/taga/rt-thread/gcc-arm-none-eabi-6-2017-q2-update/bin
-#export RTT_EXEC_PATH=/home/taga/rt-thread/gcc-arm-none-eabi-7-2018-q2-update/bin
 
 cp defconfig_ov5640_lvgl .config
 scons --menuconfig
